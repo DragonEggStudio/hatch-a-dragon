@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mine Crystals and Hatch a Dragon</title>
+<meta name="description" content="A free Roblox game. Grab a crystal, outrun the dragon that guards it, and hatch your own from 124 dragons.">
+<meta property="og:title" content="Mine Crystals and Hatch a Dragon">
+<meta property="og:description" content="Grab a crystal. Outrun its dragon. Hatch your own. Free on Roblox.">
+<meta property="og:image" content="https://dragoneggstudio.github.io/hatch-a-dragon/cover.jpg">
+<link rel="icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Lilita+One&display=swap" rel="stylesheet">
+<style>
+:root{--sky:#1c8ff0;--deep:#0b2f66;--snow:#f3f9ff;--ice:#d3e9fc;--ink:#0d2547;--soft:#47648c;--gold:#ffc72e;--red:#d92626;
+--head:"Lilita One","Jua","Arial Black",sans-serif;--body:"Segoe UI","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}
+html{color-scheme:light;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:400 1.0625rem/1.6 var(--body);color:var(--ink);background:var(--snow)}
+:lang(ko){word-break:keep-all}
+h1,h2,h3{font-family:var(--head);font-weight:700;font-synthesis:none;line-height:1.08;text-wrap:balance}
+h2{font-size:clamp(1.9rem,4.4vw,3rem)}
+img,video{display:block;max-width:100%;height:auto}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.play{display:inline-flex;align-items:center;min-height:56px;padding:12px 30px;border-radius:14px;background:var(--gold);color:var(--ink);font:400 1.35rem/1.2 var(--head);text-decoration:none;box-shadow:0 5px 0 #c48a00;transition:transform .12s,box-shadow .12s}
+.play:hover{transform:translateY(2px);box-shadow:0 3px 0 #c48a00}
+.play:active{transform:translateY(5px);box-shadow:none}
+
+.top{background:linear-gradient(#0f5fb8,#156fcb 84%,#8accfb 95%,var(--snow));color:#fff;padding-bottom:72px}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0}
+.bar b{display:flex;align-items:center;gap:12px;font:400 1.1rem/1.15 var(--head)}
+.bar img{width:44px;height:44px;border-radius:10px}
+.lang{display:flex;background:var(--deep);border-radius:10px;padding:4px}
+.lang button{min-width:52px;min-height:40px;border:0;border-radius:7px;background:none;color:#fff;font:600 .95rem var(--body);cursor:pointer}
+.lang button[aria-pressed=true]{background:#fff;color:var(--deep)}
+.hero{display:grid;grid-template-columns:1.25fr .75fr;gap:56px;align-items:center;padding-top:28px}
+.hero h1{font-size:clamp(2.9rem,7.6vw,5.6rem);line-height:.98;color:#fff;text-shadow:0 4px 0 var(--deep)}
+.hero p{margin:24px 0 30px;font-size:1.2rem;max-width:32em;color:#fff;font-weight:600}
+.hero small{display:block;margin-top:20px;font-size:.95rem;color:#fff}
+.clip{position:relative;width:min(330px,100%);justify-self:end}
+.clip video{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:22px;border:6px solid #fff;background:var(--deep);box-shadow:0 22px 44px #0b2f6655}
+.clip button[hidden]{display:none}
+.clip button{position:absolute;right:18px;bottom:18px;min-height:44px;padding:0 16px;border:0;border-radius:10px;background:var(--deep);color:#fff;font:600 .95rem var(--body);cursor:pointer}
+
+section{padding:76px 0}
+.lead{margin:12px 0 0;max-width:40em;color:var(--soft)}
+.race{background:var(--deep);color:#fff}
+.race .lead{color:#b9d4f5}
+.meter{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px;margin:36px 0 10px}
+.meter label{font:400 1.25rem var(--head)}
+.meter output{font:400 clamp(2.4rem,7vw,4rem)/1 var(--head);color:var(--gold);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;height:44px;accent-color:var(--gold);cursor:pointer;background:none}
+.verdict{min-height:3.2em;margin:8px 0 22px;font-size:1.15rem;font-weight:600}
+.mines{list-style:none;padding:0;border-top:1px solid #ffffff2b}
+.mines li{display:grid;grid-template-columns:2.2em 1fr auto 7.5em;gap:16px;align-items:center;padding:13px 0;border-bottom:1px solid #ffffff2b;color:#a9c3e4;transition:color .2s}
+.mines .n{font:400 1.4rem var(--head)}
+.mines .name{font-size:1.1rem;font-weight:600}
+.mines .sp{font-variant-numeric:tabular-nums}
+.mines .r{justify-self:end;padding:3px 12px;border-radius:8px;background:#7c1c2b;color:#ffe1e1;font-weight:600;font-size:.95rem}
+.mines li.ok{color:#fff}
+.mines li.ok .r{background:#1b7a4a;color:#e2ffee}
+
+.dragons{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:36px}
+.dragons figure{border-radius:14px;overflow:hidden;background:#fff}
+.dragons img{width:100%;aspect-ratio:3/4.6;object-fit:cover}
+.dragons figcaption{padding:12px 14px 14px;font-weight:600;line-height:1.35}
+
+.loop{background:var(--ice)}
+.loop .cols{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.loop img{border-radius:18px;width:100%}
+.steps{padding:0;list-style:none;counter-reset:s;margin-top:28px;display:grid;gap:20px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:46px 1fr;gap:16px}
+.steps li::before{content:counter(s);display:grid;place-items:center;height:46px;border-radius:12px;background:var(--red);color:#fff;font:400 1.4rem var(--head)}
+.steps h3{font-size:1.3rem;margin-bottom:3px}
+.steps p{color:#33517a}
+
+.end{text-align:center;padding:88px 0}
+.end .play{margin-top:28px}
+footer{padding:28px 0 44px;border-top:1px solid #c3dcf3;color:var(--soft);font-size:.95rem}
+footer p+p{margin-top:6px}
+
+@media(max-width:820px){
+ .hero,.loop .cols{grid-template-columns:1fr;gap:40px}
+ .clip{justify-self:center;width:min(300px,82vw)}
+ .dragons{display:flex;overflow-x:auto;scroll-snap-type:x proximity;margin-inline:-20px;padding:0 20px 12px}
+ .dragons figure{flex:0 0 62%;scroll-snap-align:center}
+ section{padding:56px 0}
+ .top{padding-bottom:56px}
+}
+@media(max-width:520px){
+ .bar b span{max-width:9.5em;font-size:1rem}
+ .mines li{grid-template-columns:1.6em 1fr auto;gap:2px 10px}
+ .mines .sp{grid-column:2;grid-row:2;font-size:.95rem}
+ .mines .r{grid-column:3;grid-row:1/3}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="wrap">
+  <div class="bar">
+   <b><img src="icon.png" alt="" width="44" height="44"><span>Mine Crystals and Hatch a Dragon</span></b>
+   <div class="lang" role="group" aria-label="Language">
+    <button type="button" data-l="en" aria-pressed="true">EN</button>
+    <button type="button" data-l="ko" aria-pressed="false" lang="ko">한국어</button>
+   </div>
+  </div>
+  <div class="hero">
+   <div>
+    <h1 data-t="h1">Grab the crystal. Outrun its dragon.</h1>
+    <p data-t="intro">Every crystal has a dragon guarding it. Carry one home, feed it to your egg, and hatch a dragon of your own.</p>
+    <a class="play" href="https://www.roblox.com/games/70856140698839" data-t="play">Play free on Roblox</a>
+    <small data-t="age">For now, only players aged 16 and up can join.</small>
+   </div>
+   <div class="clip">
+    <video id="v" src="chase.mp4" poster="hero.jpg" muted loop playsinline preload="metadata" aria-label="Gameplay: a player carrying a crystal is chased by dragons"></video>
+    <button type="button" id="snd"></button>
+   </div>
+  </div>
+ </div>
+</header>
+
+<main>
+<section class="race">
+ <div class="wrap">
+  <h2 data-t="raceH">How far would you get?</h2>
+  <p class="lead" data-t="raceP">You gain Speed by running on the treadmill at your base. Drag the slider to see which dragons you could outrun.</p>
+  <div class="meter"><label for="s" data-t="speed">Your Speed</label><output id="o" for="s"></output></div>
+  <input type="range" id="s" min="0" max="100" value="46" step="1">
+  <p class="verdict" id="vd" aria-live="polite"></p>
+  <ol class="mines" id="mines"></ol>
+ </div>
+</section>
+
+<section>
+ <div class="wrap">
+  <h2 data-t="drH">Meet the guards</h2>
+  <p class="lead" data-t="drP">Each mine has its own dragon, and each one is faster than the last. There are 124 dragons to collect in all.</p>
+  <div class="dragons">
+   <figure><img src="mine1.jpg" alt="Purple forest dragon chasing a player" loading="lazy"><figcaption data-m="0"></figcaption></figure>
+   <figure><img src="mine3.jpg" alt="Blue and white ice dragon chasing a player" loading="lazy"><figcaption data-m="2"></figcaption></figure>
+   <figure><img src="mine5.jpg" alt="Dark galaxy dragon with a glowing chest" loading="lazy"><figcaption data-m="4"></figcaption></figure>
+   <figure><img src="mine6.jpg" alt="Teal deep sea dragon with wide wings" loading="lazy"><figcaption data-m="5"></figcaption></figure>
+   <figure><img src="mine7.jpg" alt="White and gold sky dragon" loading="lazy"><figcaption data-m="6"></figcaption></figure>
+  </div>
+ </div>
+</section>
+
+<section class="loop">
+ <div class="wrap cols">
+  <img src="cover.jpg" alt="A red dragon in a Santa hat next to a player holding up a blue crystal" loading="lazy" width="1280" height="720">
+  <div>
+   <h2 data-t="howH">Your first five minutes</h2>
+   <ol class="steps">
+    <li><div><h3 data-t="s1">Run on the treadmill</h3><p data-t="s1p">Get to 100 Speed so the first dragon can't catch you.</p></div></li>
+    <li><div><h3 data-t="s2">Take a crystal</h3><p data-t="s2p">The dragon wakes up. If it catches you, the crystal drops right there.</p></div></li>
+    <li><div><h3 data-t="s3">Feed your egg</h3><p data-t="s3p">Better crystals and higher levels give better odds of a rare dragon.</p></div></li>
+    <li><div><h3 data-t="s4">Hatch it</h3><p data-t="s4p">Your dragon earns coins every second, so you can upgrade and go further.</p></div></li>
+   </ol>
+  </div>
+ </div>
+</section>
+
+<section class="end">
+ <div class="wrap">
+  <h2 data-t="endH">The first dragon is asleep. Go.</h2>
+  <a class="play" href="https://www.roblox.com/games/70856140698839" data-t="play">Play free on Roblox</a>
+ </div>
+</section>
+</main>
+
+<footer><div class="wrap">
+ <p data-t="paid">Free to play, with optional paid items and paid random items. Odds are shown in the in-game shop.</p>
+ <p data-t="legal">Made by the game's creator. Not affiliated with Roblox Corporation.</p>
+</div></footer>
+
+<script>
+const KO={h1:"크리스탈을 들고 드래곤에게서 도망쳐!",intro:"크리스탈마다 지키는 드래곤이 있어요. 기지까지 들고 와서 알에게 먹이고, 나만의 드래곤을 부화시키세요.",play:"로블록스에서 무료로 하기",age:"지금은 16세 이상만 들어올 수 있어요.",
+raceH:"나는 어디까지 갈 수 있을까?",raceP:"기지의 런닝머신에서 달리면 스피드가 올라요. 막대를 움직여서 어떤 드래곤까지 따돌릴 수 있는지 보세요.",speed:"내 스피드",
+drH:"광산을 지키는 드래곤",drP:"광산마다 드래곤이 다르고, 뒤로 갈수록 더 빨라요. 모을 수 있는 드래곤은 모두 124종이에요.",
+howH:"처음 5분은 이렇게",s1:"런닝머신 달리기",s1p:"스피드를 100까지 올리면 첫 드래곤을 따돌릴 수 있어요.",s2:"크리스탈 가져오기",s2p:"드래곤이 깨어나요. 잡히면 크리스탈은 그 자리에 떨어져요.",s3:"알에게 먹이기",s3p:"좋은 크리스탈을 먹이고 레벨을 올릴수록 희귀한 드래곤이 잘 나와요.",s4:"부화시키기",s4p:"드래곤이 매초 돈을 벌어줘요. 그 돈으로 업그레이드해서 더 멀리 가세요.",
+endH:"첫 드래곤은 아직 자고 있어요. 지금이에요!",paid:"무료 게임이에요. 유료 아이템과 유료 랜덤 아이템이 있고, 확률은 게임 안 상점에서 볼 수 있어요.",legal:"게임 제작자가 만든 페이지예요. Roblox Corporation과 관련이 없어요."};
+const EN={};const T=document.querySelectorAll("[data-t]");T.forEach(e=>EN[e.dataset.t]=e.textContent);
+const M=[["Meadow Mine","초원 광산",100],["Desert Mine","사막 광산",1e3],["Ice Mine","얼음 광산",5e3],["Lava Mine","용암 광산",5e4],["Galaxy Mine","은하 광산",15e4],["Deep Sea Mine","심해 광산",3e5],["Sky Mine","천공 광산",5e5]];
+const $=i=>document.getElementById(i),v=$("v"),snd=$("snd");let ko=false;
+const speed=()=>{const x=10**(1+$("s").value/100*4.8),p=10**(Math.floor(Math.log10(x))-1);return Math.round(x/p)*p};
+M.forEach((m,i)=>{const li=document.createElement("li");li.innerHTML=`<span class="n">${i+1}</span><span class="name"></span><span class="sp"></span><span class="r"></span>`;$("mines").append(li)});
+function draw(){
+ const s=speed(),n=M.filter(m=>s>=m[2]).length,nm=i=>M[i][ko?1:0];
+ $("o").textContent=s.toLocaleString("en-US");
+ [...$("mines").children].forEach((li,i)=>{const ok=s>=M[i][2];li.className=ok?"ok":"";li.children[1].textContent=nm(i);li.children[2].textContent=(ko?"권장 스피드 ":"Speed ")+M[i][2].toLocaleString("en-US");li.children[3].textContent=ok?(ko?"탈출":"You escape"):(ko?"잡힘":"Caught")});
+ $("vd").textContent=n===0?(ko?"첫 드래곤한테도 잡혀요. 런닝머신부터 달리세요!":"Even the first dragon gets you. Back to the treadmill!"):n===7?(ko?"모든 드래곤을 따돌렸어요. 이제 게임에서 해보세요!":"You outrun every dragon. Now do it in the game."):ko?`${nm(n-1)}까지는 괜찮아요. ${nm(n)}에서 잡혀요.`:`You're safe up to the ${nm(n-1)}. The ${nm(n)} dragon catches you.`;
+ document.querySelectorAll("[data-m]").forEach(e=>e.textContent=nm(+e.dataset.m));
+}
+function sound(){snd.textContent=v.muted?(ko?"소리 켜기":"Sound on"):(ko?"소리 끄기":"Sound off")}
+function lang(k){ko=k;document.documentElement.lang=k?"ko":"en";T.forEach(e=>e.textContent=(k?KO:EN)[e.dataset.t]);document.querySelectorAll("[data-l]").forEach(b=>b.setAttribute("aria-pressed",(b.dataset.l==="ko")===k));draw();sound()}
+document.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>lang(b.dataset.l==="ko"));
+$("s").oninput=draw;
+const plain=()=>{v.controls=true;snd.hidden=true};
+snd.onclick=()=>{v.muted=!v.muted;v.play();sound()};
+if(matchMedia("(prefers-reduced-motion:reduce)").matches)plain();else v.play().catch(plain);
+lang((navigator.language||"").startsWith("ko"));
+</script>
+</body>
+</html>
